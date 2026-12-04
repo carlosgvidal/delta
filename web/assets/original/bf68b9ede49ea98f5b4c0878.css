@@ -1,0 +1,35 @@
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("/assets/original/51328194ec4a886b3494093c.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("/assets/original/1e45b926b729952a6db71045.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("/assets/original/12e1a83215488a293f41e1f5.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("/assets/original/505077e0d1daf581e1c73fb8.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: fallback;
+  src: url("/assets/original/14eefb3e1d17c5babd2b86af.ttf") format('truetype');
+}
