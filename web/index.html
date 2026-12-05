@@ -4,24 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EL DELTA – Coordenadas del presente</title>
-  <meta name="description" content="" />
+  <meta name="description" content="Coordenadas del presente" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://eldelta.info/" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="EL DELTA" />
   <meta property="og:locale" content="es_MX" />
-  <meta property="og:title" content="EL DELTA – Coordenadas del presente" />
-  <meta property="og:description" content="" />
+  <meta property="og:title" content="EL DELTA" />
+  <meta property="og:description" content="Coordenadas del presente" />
   <meta property="og:url" content="https://eldelta.info/" />
-  
 
-  <!-- Iconos -->
   <link rel="icon" type="image/png" href="/assets/brand/el-delta-icon.png?v=2" />
   <link rel="apple-touch-icon" type="image/png" href="/assets/brand/el-delta-icon.png?v=2" />
 
-  <!-- Fuentes -->
   <style>
     @font-face {
       font-family: "Besley";
@@ -29,20 +25,6 @@
       font-weight: 400;
       font-display: swap;
       src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/besley/besley_normal_400.ttf") format("truetype");
-    }
-    @font-face {
-      font-family: "Besley";
-      font-style: italic;
-      font-weight: 400;
-      font-display: swap;
-      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/besley/besley_italic_700.ttf") format("truetype");
-    }
-    @font-face {
-      font-family: "Besley";
-      font-style: normal;
-      font-weight: 700;
-      font-display: swap;
-      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/besley/besley_normal_700.ttf") format("truetype");
     }
     @font-face {
       font-family: "Libre Bodoni";
@@ -75,13 +57,26 @@
     @font-face {
       font-family: "Overused Grotesk";
       font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/assets/original/e0089986e201b893d35aad74.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Overused Grotesk";
+      font-style: normal;
       font-weight: 500;
       font-display: swap;
       src: url("/assets/original/1eb61e8cc2791791a5c9028f.woff2") format("woff2");
     }
+    @font-face {
+      font-family: "Overused Grotesk";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("/assets/original/0df47b2d5c0d900d7079ed6c.woff2") format("woff2");
+    }
   </style>
 
-  <!-- Estilos editoriales unificados -->
   <style>
     :root {
       --bg-page: #F4F4F0;
@@ -97,7 +92,7 @@
       --font-body: "Besley", Georgia, serif;
       --font-ui: "Involve", "Overused Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
       --max-wide: 1320px;
-      --max-reading: 820px;
+      --max-narrow: 960px;
     }
 
     *, *::before, *::after {
@@ -134,9 +129,9 @@
       margin: 0 auto;
     }
 
-    .delta-reading {
-      max-width: var(--max-reading);
-      margin: 0 auto 48px;
+    .delta-narrow {
+      max-width: var(--max-narrow);
+      margin: 0 auto;
     }
 
     .delta-rule-dark {
@@ -154,10 +149,10 @@
     .delta-rule-subtle {
       border: 0;
       border-top: 1px solid var(--rule-subtle);
-      margin: 16px 0 0;
+      margin: 14px 0;
     }
 
-    /* Cabecera y navegación */
+    /* Cabecera */
     .delta-header-top {
       display: grid;
       grid-template-columns: 1.3fr 0.7fr 0.8fr;
@@ -236,172 +231,214 @@
       color: var(--ink-main);
     }
 
-    .delta-nav a[aria-current="page"] {
-      color: var(--accent-link);
-    }
-
-    /* Antetítulos y encabezados */
-    .delta-kicker {
-      margin: 0 0 10px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      line-height: 1.4;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .delta-kicker a {
-      color: var(--accent-link);
-    }
-
-    .delta-title-xl {
-      margin: 0 0 14px;
-      font-family: var(--font-display);
-      font-size: clamp(32px, 4.3vw, 58px);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.015em;
-      color: var(--ink-main);
-    }
-
-    .delta-lead {
-      margin: 0 0 16px;
-      max-width: 780px;
-      font-family: var(--font-body);
-      font-size: clamp(15px, 1.2vw, 18px);
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--ink-main);
-    }
-
-    /* Cuadrícula de archivo / sección */
-    .delta-archive-grid {
+    /* Apertura principal */
+    .delta-apertura {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 2fr 1fr;
       gap: 24px;
-      list-style: none;
-      margin: 0 0 32px;
-      padding: 0;
+      align-items: start;
+      margin-bottom: 36px;
     }
 
-    .delta-archive-card {
+    .delta-apertura-centro {
       border-left: 1px solid var(--rule-subtle);
-      padding-left: 14px;
-      padding-bottom: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-right: 1px solid var(--rule-subtle);
+      padding: 0 16px;
+      text-align: center;
     }
 
-    .delta-archive-card figure {
-      margin: 0;
+    .delta-cat {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
     }
 
-    .delta-archive-card img {
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
+    .delta-cat a {
+      color: var(--accent-link);
     }
 
-    .delta-archive-title {
-      margin: 0;
+    .delta-title-hero {
       font-family: var(--font-display);
-      font-size: clamp(23px, 2.2vw, 32px);
-      font-weight: 400;
-      line-height: 1.2;
-      letter-spacing: -0.012em;
+      font-size: clamp(30px, 3.3vw, 48px);
+      font-weight: 700;
+      line-height: 1.17;
+      margin: 0 0 12px;
     }
 
-    .delta-archive-title a {
+    .delta-title-hero a,
+    .delta-title-col a,
+    .delta-title-brief a,
+    .delta-title-edition a,
+    .delta-title-civitas a {
       color: var(--ink-main);
     }
 
-    .delta-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--ink-muted);
+    .delta-title-col {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 27px);
+      font-weight: 400;
+      line-height: 1.17;
+      margin: 0 0 8px;
+    }
+
+    .delta-title-brief {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 1.85vw, 25px);
+      font-weight: 400;
+      line-height: 1.17;
+      margin: 0 0 6px;
     }
 
     .delta-excerpt {
-      margin: 0;
       font-family: var(--font-body);
-      font-size: clamp(14px, 1vw, 16px);
-      font-weight: 400;
-      line-height: 1.55;
-      color: var(--ink-main);
-    }
-
-    /* Lectura larga (nota y página) */
-    .delta-hero {
-      margin: 0 0 28px;
-    }
-
-    .delta-caption {
-      margin-top: 8px;
-      font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 15px;
       line-height: 1.45;
-      color: var(--ink-muted);
+      margin: 0 0 10px;
     }
 
-    .delta-prose {
-      font-family: var(--font-body);
-      font-size: clamp(17px, 1.35vw, 20px);
-      font-weight: 400;
-      line-height: 1.75;
-      color: var(--ink-main);
-    }
-
-    .delta-prose p {
-      margin: 0 0 1.25em;
-    }
-
-    .delta-prose h2 {
-      margin: 2em 0 0.7em;
-      font-family: var(--font-display);
-      font-size: clamp(22px, 2vw, 28px);
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--ink-main);
-    }
-
-    .delta-prose h3 {
-      margin: 1.6em 0 0.6em;
-      font-family: var(--font-display);
-      font-size: clamp(19px, 1.6vw, 23px);
-      font-weight: 700;
+    .delta-date {
+      font-size: 13px;
+      font-weight: 500;
       line-height: 1.3;
+      color: var(--ink-muted);
+    }
+
+    .delta-thumb-16-9 {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin-bottom: 8px;
+    }
+
+    .delta-thumb-3-2 {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .delta-brief-item {
+      border-bottom: 1px solid var(--rule-subtle);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Secciones */
+    .delta-section-heading {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.15;
+      text-align: center;
+      margin: 0 0 20px;
+    }
+
+    .delta-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .delta-grid-4-item {
+      border-left: 1px solid var(--rule-subtle);
+      padding-left: 12px;
+    }
+
+    .delta-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .delta-grid-2-item {
+      border-left: 1px solid var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-subtle);
+      padding: 0 0 10px 12px;
+    }
+
+    /* En la edición */
+    .delta-edition-card {
+      background-color: var(--bg-card);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .delta-edition-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .delta-title-edition {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.5vw, 36px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+
+    /* Cívitas y Línea Mayor */
+    .delta-dual-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .delta-panel-box {
+      background-color: var(--bg-card);
+      padding: 20px;
+    }
+
+    .delta-panel-title {
+      font-family: var(--font-display);
+      font-size: clamp(27px, 3vw, 38px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 8px;
+    }
+
+    .delta-panel-title a {
       color: var(--ink-main);
     }
 
-    .delta-prose blockquote {
-      margin: 1.6em 0;
-      padding-left: 20px;
-      border-left: 2px solid var(--accent);
-      color: var(--ink-muted);
-      font-style: italic;
+    .delta-panel-desc {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--ink-meta);
+      margin: 0 0 14px;
     }
 
-    .delta-prose ul,
-    .delta-prose ol {
-      margin: 0 0 1.35em;
-      padding-left: 1.4em;
+    .delta-civitas-item {
+      border-top: 1px solid var(--rule-subtle);
+      padding: 14px 0;
+      display: grid;
+      grid-template-columns: 36% 64%;
+      gap: 16px;
+      align-items: center;
     }
 
-    .delta-prose li {
-      margin-bottom: 0.45em;
+    .delta-title-civitas {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 400;
+      line-height: 1.13;
+      margin: 0 0 6px;
+    }
+
+    .delta-panel-more {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 12px 0 0;
     }
 
     /* Pie */
-    .delta-footer {
-      margin-top: 24px;
-    }
-
     .delta-footer-top {
       display: grid;
       grid-template-columns: 1fr 2fr;
@@ -415,9 +452,25 @@
       font-size: 12px;
     }
 
+    @media (max-width: 1024px) {
+      .delta-apertura,
+      .delta-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .delta-apertura-centro {
+        border: 0;
+        padding: 0;
+      }
+    }
+
     @media (max-width: 780px) {
       .delta-header-top,
-      .delta-archive-grid,
+      .delta-apertura,
+      .delta-grid-4,
+      .delta-grid-2,
+      .delta-edition-grid,
+      .delta-dual-bottom,
+      .delta-civitas-item,
       .delta-footer-top {
         grid-template-columns: 1fr;
       }
@@ -430,7 +483,7 @@
       <div class="delta-header-top">
         <div>
           <a href="/">
-            <img src="/assets/brand/aff1312eda6b38799463f1db.png" alt="EL DELTA" style="width: 440px; max-width: 100%;" />
+            <img src="/assets/original/aff1312eda6b38799463f1db.png" alt="EL DELTA" style="width: 440px; max-width: 100%;" />
           </a>
           <p class="delta-brand-sub">COORDENADAS DEL PRESENTE</p>
         </div>
@@ -472,106 +525,87 @@
       <hr class="delta-rule-accent" />
     </header>
 
-    <main id="contenido">
-      
-<section class="delta-group delta-group-breve">
-<p class="delta-kicker">BREVE</p>
-<ul class="delta-archive-grid">
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/poder/comision-legislativa-analiza-ley-de-ingresos-de-mexicali-para-2027-500f1f07d657/">¿De dónde provendrán los ingresos de Mexicali en 2027?</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">El Ayuntamiento de Mexicali presentó ante el Congreso local una iniciativa de Ley de Ingresos por 7 mil 400 millones de pesos, un incremento real de dos por ciento que mantiene congeladas las tasas del predial mientras enfrenta cuestionamientos sobre gasto administrativo, infraestructura y asesorías externas.</p>
-<hr class="delta-rule-subtle" />
-</li>
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/territorio/la-ocde-y-la-omm-alertan-sobre-la-intensidad-y-el-impacto-economico-de-el-nino-f469482669f7/">La preparación económica de América Latina frente a un episodio de El Niño sin precedentes</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">Organismos internacionales urgen a la anticipación en la región ante un fenómeno climático que alcanzará su punto álgido entre diciembre y enero, con efectos dispares sobre la economía y las infraestructuras.</p>
-<hr class="delta-rule-subtle" />
-</li>
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/capital/tsmc-expande-operaciones-de-fabricacion-de-semiconductores-avanzados-en-arizona-a89846f33495/">La expansión de TSMC en Arizona y los compromisos de inversión en semiconductores</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">El fabricante taiwanés de microprocesadores avanza en su complejo en Estados Unidos mientras persisten aclaraciones sobre el volumen financiero acumulado y las necesidades de infraestructura.</p>
-<hr class="delta-rule-subtle" />
-</li>
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/conocimiento/jensen-huang-consejero-delegado-de-nvidia-afronta-nuevos-cuestionamientos-en-el-congr-83dad3f319e140a2/">¿Qué cuestionamientos de seguridad nacional enfrenta el liderazgo de Nvidia ante el Congreso de EE. UU.?</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">Jensen Huang testificará ante comités legislativos por presuntas filtraciones tecnológicas hacia China y debilidades en los controles corporativos internos.</p>
-<hr class="delta-rule-subtle" />
-</li>
-</ul>
-</section>
-<section class="delta-group delta-group-ampliacion">
-<p class="delta-kicker">MÁS NOTICIAS · AMPLIACIÓN</p>
-<ul class="delta-archive-grid">
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/cultura/como-puede-la-musica-contrarrestar-la-polarizacion-global-fc0d46179295ef88/">¿Cómo puede la música contrarrestar la polarización global?</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">Para el cantautor Jorge Drexler, la empatía empieza por la sincronización y escuchar al otro, cualidades que el arte recupera frente al avance de los discursos de división.</p>
-<hr class="delta-rule-subtle" />
-</li>
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/poder/familia-de-desaparecido-en-tijuana-pide-reanudar-labores-de-busqueda-tras-lluvias-4f7a5c50f542/">La búsqueda inconclusa y el dolor familiar tras las inundaciones en Tijuana</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">A casi 72 horas de la desaparición de César Humberto García Galindo durante las intensas lluvias, los familiares exigen la reactivación de los operativos en la Zona Norte.</p>
-<hr class="delta-rule-subtle" />
-</li>
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/territorio/analizan-el-consumo-hidrico-de-centros-de-datos-en-mexico-frente-al-contraste-regiona-5823ef4a821b/">¿Cómo se compara el consumo hídrico de los centros de datos en México y Estados Unidos?</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">Mientras la infraestructura estadounidense operada con torres evaporativas registra altos volúmenes de gasto, el sector en México implementa predominantemente sistemas de enfriamiento en circuito cerrado.</p>
-<hr class="delta-rule-subtle" />
-</li>
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/conocimiento/ciencia-y-saberes-de-familias-buscadoras-se-unen-para-localizar-fosas-clandestinas-ddf9196433ee/">¿Cómo operan la ciencia y los saberes de las familias en la localización de fosas clandestinas?</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">Investigaciones universitarias combinan drones, geofísica y entomología con los saberes prácticos de las madres buscadoras para orientar los rastreos de desaparecidos en México.</p>
-<hr class="delta-rule-subtle" />
-</li>
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/cultura/como-resuena-la-lectura-de-umberto-eco-sobre-la-desigualdad-contemporanea-5b5b5457d0c900a0/">¿Cómo resuena la lectura de Umberto Eco sobre la desigualdad contemporánea?</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">Durante la FIL de Guadalajara, el historietista Milo Manara reflexionó sobre la vigencia de El nombre de la rosa y la persistencia de una estructura económica feudal en el presente.</p>
-<hr class="delta-rule-subtle" />
-</li>
-<li class="delta-archive-card">
-<h2 class="delta-archive-title"><a href="/capital/comparecencia-de-jensen-huang-expone-retos-en-la-trazabilidad-de-chips-de-nvidia-9da1fc394d73/">El testimonio de Jensen Huang ante el Senado de Estados Unidos sobre el contrabando de chips</a></h2>
-<div class="delta-meta"><time datetime="2026-12-05">2026-12-05</time></div>
-<p class="delta-excerpt">El director ejecutivo de Nvidia reconoció que algunos equipos con tecnología de la empresa han salido de manera irregular al extranjero, en medio de cuestionamientos legislativos sobre seguridad nacional.</p>
-<hr class="delta-rule-subtle" />
-</li>
-</ul>
-</section>
-<section class="delta-special delta-civitas">
-<p class="delta-kicker">CÍVITAS · PERIODISMO DE DATOS</p>
-<h2 class="delta-archive-title"><a href="/tag/civitas/">Cívitas</a></h2>
-<p class="delta-excerpt"></p>
-<hr class="delta-rule-subtle" />
-</section>
-<section class="delta-special delta-linea-mayor">
-<p class="delta-kicker">LÍNEA MAYOR · DIRECCIÓN</p>
-<h2 class="delta-archive-title"><a href="/category/linea-mayor/">Línea Mayor</a></h2>
-<p class="delta-excerpt">Espacio de pensamiento y posicionamiento editorial de Dirección.</p>
-<hr class="delta-rule-subtle" />
-</section>
-<ul class="delta-nav">
-<li><a href="/category/poder/">Poder</a></li>
-<li><a href="/category/capital/">Capital</a></li>
-<li><a href="/category/conocimiento/">Conocimiento</a></li>
-<li><a href="/category/territorio/">Territorio</a></li>
-<li><a href="/category/cultura/">Cultura</a></li>
-</ul>
+    <main>
+      <!-- 1. Apertura principal -->
+      <section class="delta-apertura" aria-label="Apertura principal">
+        <div>
+          <article class="delta-brief-item"><p class="delta-cat"><a href="/category/territorio/">Territorio</a></p><h2 class="delta-title-col"><a href="/territorio/la-ocde-y-la-omm-alertan-sobre-la-intensidad-y-el-impacto-economico-de-el-nino-f469482669f7/">La preparación económica de América Latina frente a un episodio de El Niño sin precedentes</a></h2><p class="delta-excerpt">Organismos internacionales urgen a la anticipación en la región ante un fenómeno climático que alcanzará su punto álgido entre diciembre y enero, con efectos dispares sobre la economía y las infraestructuras.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-brief-item"><p class="delta-cat"><a href="/category/capital/">Capital</a></p><h2 class="delta-title-col"><a href="/capital/tsmc-expande-operaciones-de-fabricacion-de-semiconductores-avanzados-en-arizona-a89846f33495/">La expansión de TSMC en Arizona y los compromisos de inversión en semiconductores</a></h2><p class="delta-excerpt">El fabricante taiwanés de microprocesadores avanza en su complejo en Estados Unidos mientras persisten aclaraciones sobre el volumen financiero acumulado y las necesidades de infraestructura.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+        </div>
+
+        <div class="delta-apertura-centro">
+          <p class="delta-cat"><a href="/category/poder/">Poder</a></p><h1 class="delta-title-hero"><a href="/poder/comision-legislativa-analiza-ley-de-ingresos-de-mexicali-para-2027-500f1f07d657/">¿De dónde provendrán los ingresos de Mexicali en 2027?</a></h1><p class="delta-excerpt">El Ayuntamiento de Mexicali presentó ante el Congreso local una iniciativa de Ley de Ingresos por 7 mil 400 millones de pesos, un incremento real de dos por ciento que mantiene congeladas las tasas del predial mientras enfrenta cuestionamientos sobre gasto administrativo, infraestructura y asesorías externas.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time>
+        </div>
+
+        <div>
+          <article class="delta-brief-item"><p class="delta-cat"><a href="/category/capital/">Capital</a></p><h2 class="delta-title-brief"><a href="/capital/comparecencia-de-jensen-huang-expone-retos-en-la-trazabilidad-de-chips-de-nvidia-9da1fc394d73/">El testimonio de Jensen Huang ante el Senado de Estados Unidos sobre el contrabando de chips</a></h2><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-brief-item"><p class="delta-cat"><a href="/category/poder/">Poder</a></p><h2 class="delta-title-brief"><a href="/poder/destacan-avances-en-apoyos-para-personas-con-discapacidad-en-baja-california-ff7538a76bd4/">La cobertura y el financiamiento de los apoyos para personas con discapacidad en Baja California</a></h2><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-brief-item"><p class="delta-cat"><a href="/category/conocimiento/">Conocimiento</a></p><h2 class="delta-title-brief"><a href="/conocimiento/uabc-impulsa-la-colaboracion-transfronteriza-en-educacion-superior-b64927b010225ec3/">¿Cómo avanza la colaboración académica transfronteriza en el Consorcio CaliBaja?</a></h2><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-brief-item"><p class="delta-cat"><a href="/category/territorio/">Territorio</a></p><h2 class="delta-title-brief"><a href="/territorio/analizan-el-consumo-hidrico-de-centros-de-datos-en-mexico-frente-al-contraste-regiona-5823ef4a821b/">¿Cómo se compara el consumo hídrico de los centros de datos en México y Estados Unidos?</a></h2><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+        </div>
+      </section>
+
+      <!-- 2. Actualidad -->
+      <section aria-label="Actualidad">
+        <hr class="delta-rule-dark" />
+        <h2 class="delta-section-heading">Actualidad</h2>
+        <div class="delta-grid-4">
+          <article class="delta-grid-4-item"><p class="delta-cat"><a href="/category/conocimiento/">Conocimiento</a></p><h2 class="delta-title-col"><a href="/conocimiento/jensen-huang-consejero-delegado-de-nvidia-afronta-nuevos-cuestionamientos-en-el-congr-83dad3f319e140a2/">¿Qué cuestionamientos de seguridad nacional enfrenta el liderazgo de Nvidia ante el Congreso de EE. UU.?</a></h2><p class="delta-excerpt">Jensen Huang testificará ante comités legislativos por presuntas filtraciones tecnológicas hacia China y debilidades en los controles corporativos internos.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-grid-4-item"><p class="delta-cat"><a href="/category/cultura/">Cultura</a></p><h2 class="delta-title-col"><a href="/cultura/como-puede-la-musica-contrarrestar-la-polarizacion-global-fc0d46179295ef88/">¿Cómo puede la música contrarrestar la polarización global?</a></h2><p class="delta-excerpt">Para el cantautor Jorge Drexler, la empatía empieza por la sincronización y escuchar al otro, cualidades que el arte recupera frente al avance de los discursos de división.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-grid-4-item"><p class="delta-cat"><a href="/category/poder/">Poder</a></p><h2 class="delta-title-col"><a href="/poder/descartan-incremento-en-el-impuesto-predial-de-tijuana-para-2027-b40df7c169f7/">¿Habrá incremento en el impuesto predial de Tijuana para 2027?</a></h2><p class="delta-excerpt">El alcalde Ismael Burgueño Ruiz aclaró que se mantendrán las mismas tasas de cálculo vigentes desde 2023 tras presentar la iniciativa de Ley de Ingresos ante el Congreso del Estado.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-grid-4-item"><p class="delta-cat"><a href="/category/territorio/">Territorio</a></p><h2 class="delta-title-col"><a href="/territorio/por-que-los-habitantes-de-la-zona-este-en-tijuana-esperan-hasta-una-hora-el-transport-23f54f9808ea66c4/">¿Por qué los habitantes de la Zona Este en Tijuana esperan hasta una hora el transporte público?</a></h2><p class="delta-excerpt">La escasez de unidades, la saturación vial y la suspensión temprana del servicio complican diariamente los traslados de miles de trabajadores hacia los centros de empleo.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+        </div>
+      </section>
+
+      <!-- 3. Más noticias -->
+      <section class="delta-narrow" aria-label="Más noticias">
+        <h2 class="delta-section-heading" style="font-size: 28px;">Más noticias</h2>
+        <div class="delta-grid-2">
+          <article class="delta-grid-2-item"><p class="delta-cat"><a href="/category/capital/">Capital</a></p><h2 class="delta-title-brief"><a href="/capital/marinos-civiles-pagan-el-alto-precio-de-los-conflictos-globales-2fd685978560/">Del mar Negro al estrecho de Ormuz, las tripulaciones civiles que sostienen el comercio global</a></h2><p class="delta-excerpt">Los conflictos armados en rutas marítimas estratégicas exponen a los marinos mercantes a ataques con misiles y drones, abandono patronal y restricciones severas que alteran los precios internacionales de los alimentos y la energía.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-grid-2-item"><p class="delta-cat"><a href="/category/poder/">Poder</a></p><h2 class="delta-title-brief"><a href="/poder/familia-de-desaparecido-en-tijuana-pide-reanudar-labores-de-busqueda-tras-lluvias-4f7a5c50f542/">La búsqueda inconclusa y el dolor familiar tras las inundaciones en Tijuana</a></h2><p class="delta-excerpt">A casi 72 horas de la desaparición de César Humberto García Galindo durante las intensas lluvias, los familiares exigen la reactivación de los operativos en la Zona Norte.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-grid-2-item"><p class="delta-cat"><a href="/category/territorio/">Territorio</a></p><h2 class="delta-title-brief"><a href="/territorio/avanza-coordinacion-para-el-programa-de-vivienda-para-el-bienestar-en-tijuana-0c5ace5db806/">¿Cómo avanza el Programa de Vivienda para el Bienestar en Tijuana?</a></h2><p class="delta-excerpt">Autoridades del Ayuntamiento y del Infonavit revisan los mecanismos administrativos, jurídicos y técnicos para destrabar proyectos habitacionales dirigidos a familias de menores ingresos en la frontera.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-grid-2-item"><p class="delta-cat"><a href="/category/conocimiento/">Conocimiento</a></p><h2 class="delta-title-brief"><a href="/conocimiento/la-ops-advierte-un-incremento-del-21-en-las-infecciones-de-sifilis-en-las-americas-8b3fcd83abde/">¿Qué factores impulsan el incremento sostenido de la sífilis en las Américas?</a></h2><p class="delta-excerpt">Nuevas estimaciones de la OPS revelan 3,6 millones de infecciones en 2025 y advierten sobre las persistentes barreras en el diagnóstico, la atención prenatal y el tratamiento.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-grid-2-item"><p class="delta-cat"><a href="/category/capital/">Capital</a></p><h2 class="delta-title-brief"><a href="/capital/un-informe-de-la-onu-evalua-el-potencial-economico-del-reciclaje-de-baterias-a-nivel-8689d9e65ddc/">El valor y los riesgos ocultos en la gestión global de residuos de baterías</a></h2><p class="delta-excerpt">Un informe del UNITAR revela que el valor de los materiales en las baterías desechadas alcanzó los 32.000 millones de dólares en 2024, destacando graves deficiencias en su tratamiento y reciclaje.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-grid-2-item"><p class="delta-cat"><a href="/category/poder/">Poder</a></p><h2 class="delta-title-brief"><a href="/poder/alerta-global-por-el-riesgo-de-hambruna-en-el-cuerno-de-africa-3b632df96d0a/">Conflicto, clima y recortes financieros amenazan con una nueva hambruna en el Cuerno de África</a></h2><p class="delta-excerpt">Las evaluaciones de la FAO y el PMA advierten de que millones de personas en Sudán, Sudán del Sur y Somalia enfrentan niveles críticos de inseguridad alimentaria, agravados por El Niño y una drástica caída en la financiación humanitaria.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+        </div>
+      </section>
+
+      <!-- 4. En la edición -->
+      <section class="delta-narrow" aria-label="En la edición">
+        <hr class="delta-rule-dark" />
+        <h2 class="delta-section-heading">En la edición</h2>
+        <article class="delta-edition-card"><p class="delta-cat"><a href="/category/conocimiento/">Conocimiento</a></p><h2 class="delta-title-edition"><a href="/conocimiento/ciencia-y-saberes-de-familias-buscadoras-se-unen-para-localizar-fosas-clandestinas-ddf9196433ee/">¿Cómo operan la ciencia y los saberes de las familias en la localización de fosas clandestinas?</a></h2><p class="delta-excerpt">Investigaciones universitarias combinan drones, geofísica y entomología con los saberes prácticos de las madres buscadoras para orientar los rastreos de desaparecidos en México.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+<article class="delta-edition-card"><p class="delta-cat"><a href="/category/cultura/">Cultura</a></p><h2 class="delta-title-edition"><a href="/cultura/como-resuena-la-lectura-de-umberto-eco-sobre-la-desigualdad-contemporanea-5b5b5457d0c900a0/">¿Cómo resuena la lectura de Umberto Eco sobre la desigualdad contemporánea?</a></h2><p class="delta-excerpt">Durante la FIL de Guadalajara, el historietista Milo Manara reflexionó sobre la vigencia de El nombre de la rosa y la persistencia de una estructura económica feudal en el presente.</p><time class="delta-date" datetime="2026-12-05">5 de diciembre de 2026</time></article>
+      </section>
+
+      <!-- 5. Cívitas y Línea Mayor -->
+      <section aria-label="Cívitas y Línea Mayor">
+        <hr class="delta-rule-dark" />
+        <div class="delta-dual-bottom">
+          <div class="delta-panel-box">
+            <h2 class="delta-panel-title"><a href="/tag/civitas/">Cívitas</a></h2>
+            <p class="delta-panel-desc">Periodismo de datos. Series, mapas y ensayos visuales.</p>
+            
+            <p class="delta-panel-more"><a href="/tag/civitas/">Explorar Cívitas →</a></p>
+          </div>
+
+          <div class="delta-panel-box">
+            <h2 class="delta-panel-title"><a href="/category/linea-mayor/">Línea Mayor</a></h2>
+            <p class="delta-panel-desc">Cuaderno de Dirección. Ensayos, notas y otras formas de lectura del presente.</p>
+            
+            <p class="delta-panel-more"><a href="/category/linea-mayor/">Consultar Línea Mayor →</a></p>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="delta-footer">
+    <footer>
       <hr class="delta-rule-dark" />
 
       <div class="delta-footer-top">
         <div>
           <a href="/">
-            <img src="/assets/brand/aff1312eda6b38799463f1db.png" alt="EL DELTA" style="width: 230px; max-width: 100%;" />
+            <img src="/assets/original/aff1312eda6b38799463f1db.png" alt="EL DELTA" style="width: 230px; max-width: 100%;" />
           </a>
           <p class="delta-brand-sub" style="letter-spacing: 0.12em; margin-top: 10px;">MEXICALI · BAJA CALIFORNIA · MÉXICO</p>
         </div>
