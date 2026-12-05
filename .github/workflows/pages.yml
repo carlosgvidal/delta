@@ -35,6 +35,29 @@ jobs:
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Desactivar indexación y seguimiento durante pruebas
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          directive = '<meta name="robots" content="noindex, nofollow" />'
+          meta = re.compile(r'<meta\b[^>]*>', re.I)
+          robots = re.compile(r'\bname\s*=\s*["\x27](?:robots|googlebot|bingbot)["\x27]', re.I)
+          head = re.compile(r'<head\b[^>]*>', re.I)
+          pages = sorted(Path("web").rglob("*.html"))
+          if not pages:
+              raise RuntimeError("No hay páginas HTML para desplegar")
+          for page in pages:
+              html = page.read_text(encoding="utf-8")
+              html = meta.sub(lambda m: "" if robots.search(m.group()) else m.group(), html)
+              html, count = head.subn(lambda m: m.group() + "\n  " + directive, html, count=1)
+              if count != 1 or [m.group() for m in meta.finditer(html) if robots.search(m.group())] != [directive]:
+                  raise RuntimeError(f"Directiva de buscadores no verificable: {page}")
+              page.write_text(html, encoding="utf-8")
+          print(f"Verificadas {len(pages)} páginas con noindex, nofollow")
+          PY
+
       - name: Empaquetar directorio web
         uses: actions/upload-pages-artifact@v3
         with:
