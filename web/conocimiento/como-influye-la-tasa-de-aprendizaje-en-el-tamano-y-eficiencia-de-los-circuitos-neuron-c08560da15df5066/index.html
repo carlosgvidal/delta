@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Cómo influye la tasa de aprendizaje en el tamaño y eficiencia de los circuitos neuronales en modelos de lenguaje? – EL DELTA</title>
+  <meta name="description" content="Una investigación publicada en arXiv analiza cómo el incremento en la tasa de aprendizaje reduce drásticamente el número de neuronas necesarias para codificar reglas gramaticales en modelos de lenguaje." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://eldelta.info/conocimiento/como-influye-la-tasa-de-aprendizaje-en-el-tamano-y-eficiencia-de-los-circuitos-neuron-c08560da15df5066/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="EL DELTA" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:title" content="¿Cómo influye la tasa de aprendizaje en el tamaño y eficiencia de los circuitos neuronales en modelos de lenguaje? – EL DELTA" />
+  <meta property="og:description" content="Una investigación publicada en arXiv analiza cómo el incremento en la tasa de aprendizaje reduce drásticamente el número de neuronas necesarias para codificar reglas gramaticales en modelos de lenguaje." />
+  <meta property="og:url" content="https://eldelta.info/conocimiento/como-influye-la-tasa-de-aprendizaje-en-el-tamano-y-eficiencia-de-los-circuitos-neuron-c08560da15df5066/" />
+  <meta property="article:published_time" content="2026-12-06" />
+
+  <!-- Iconos -->
+  <link rel="icon" type="image/png" href="/assets/brand/el-delta-icon.png?v=2" />
+  <link rel="apple-touch-icon" type="image/png" href="/assets/brand/el-delta-icon.png?v=2" />
+
+  <!-- Fuentes -->
+  <style>
+    @font-face {
+      font-family: "Besley";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/besley/besley_normal_400.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Besley";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/besley/besley_italic_700.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Besley";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/besley/besley_normal_700.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Libre Bodoni";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/libre-bodoni/libre-bodoni_normal_400.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Libre Bodoni";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/libre-bodoni/libre-bodoni_normal_700.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Involve";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/involve/involve_normal_400.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Involve";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("https://s2.wp.com/wp-content/themes/pub/massimo/assets/fonts/involve/involve_normal_700.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Overused Grotesk";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("/assets/original/1eb61e8cc2791791a5c9028f.woff2") format("woff2");
+    }
+  </style>
+
+  <!-- Estilos editoriales unificados -->
+  <style>
+    :root {
+      --bg-page: #F4F4F0;
+      --bg-card: #E9E7DE;
+      --ink-main: #1E2022;
+      --ink-muted: #50534E;
+      --ink-meta: #626460;
+      --accent: #B84A27;
+      --accent-link: #A63F23;
+      --rule: #1E2022;
+      --rule-subtle: #D7D5D0;
+      --font-display: "Libre Bodoni", Georgia, serif;
+      --font-body: "Besley", Georgia, serif;
+      --font-ui: "Involve", "Overused Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-wide: 1320px;
+      --max-reading: 820px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.4;
+      padding: clamp(16px, 3vw, 44px);
+    }
+
+    a {
+      color: var(--accent-link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .delta-container {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+    }
+
+    .delta-reading {
+      max-width: var(--max-reading);
+      margin: 0 auto 48px;
+    }
+
+    .delta-rule-dark {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 16px 0;
+    }
+
+    .delta-rule-accent {
+      border: 0;
+      border-top: 1px solid var(--accent);
+      margin: 12px 0 28px;
+    }
+
+    .delta-rule-subtle {
+      border: 0;
+      border-top: 1px solid var(--rule-subtle);
+      margin: 16px 0 0;
+    }
+
+    /* Cabecera y navegación */
+    .delta-header-top {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .delta-brand-sub {
+      margin: 6px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.23em;
+      line-height: 1.2;
+      color: var(--ink-main);
+    }
+
+    .delta-place {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.075em;
+      line-height: 1.3;
+      color: var(--ink-meta);
+    }
+
+    .delta-edition-date {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink-main);
+    }
+
+    .delta-search-form {
+      display: flex;
+      width: 100%;
+      border: 1px solid var(--rule-subtle);
+    }
+
+    .delta-search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: #FAF9F5;
+      color: var(--ink-main);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      padding: 8px 10px;
+    }
+
+    .delta-search-btn {
+      border: 0;
+      background-color: var(--accent);
+      color: var(--bg-page);
+      padding: 8px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .delta-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .delta-nav a {
+      color: var(--ink-main);
+    }
+
+    .delta-nav a[aria-current="page"] {
+      color: var(--accent-link);
+    }
+
+    /* Antetítulos y encabezados */
+    .delta-kicker {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .delta-kicker a {
+      color: var(--accent-link);
+    }
+
+    .delta-title-xl {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.3vw, 58px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--ink-main);
+    }
+
+    .delta-lead {
+      margin: 0 0 16px;
+      max-width: 780px;
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.2vw, 18px);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--ink-main);
+    }
+
+    /* Cuadrícula de archivo / sección */
+    .delta-archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      list-style: none;
+      margin: 0 0 32px;
+      padding: 0;
+    }
+
+    .delta-archive-card {
+      border-left: 1px solid var(--rule-subtle);
+      padding-left: 14px;
+      padding-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .delta-archive-card figure {
+      margin: 0;
+    }
+
+    .delta-archive-card img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .delta-archive-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(23px, 2.2vw, 32px);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.012em;
+    }
+
+    .delta-archive-title a {
+      color: var(--ink-main);
+    }
+
+    .delta-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink-muted);
+    }
+
+    .delta-excerpt {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: clamp(14px, 1vw, 16px);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink-main);
+    }
+
+    /* Lectura larga (nota y página) */
+    .delta-hero {
+      margin: 0 0 28px;
+    }
+
+    .delta-caption {
+      margin-top: 8px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .delta-prose {
+      font-family: var(--font-body);
+      font-size: clamp(17px, 1.35vw, 20px);
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--ink-main);
+    }
+
+    .delta-prose p {
+      margin: 0 0 1.25em;
+    }
+
+    .delta-prose h2 {
+      margin: 2em 0 0.7em;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2vw, 28px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-main);
+    }
+
+    .delta-prose h3 {
+      margin: 1.6em 0 0.6em;
+      font-family: var(--font-display);
+      font-size: clamp(19px, 1.6vw, 23px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink-main);
+    }
+
+    .delta-prose blockquote {
+      margin: 1.6em 0;
+      padding-left: 20px;
+      border-left: 2px solid var(--accent);
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .delta-prose ul,
+    .delta-prose ol {
+      margin: 0 0 1.35em;
+      padding-left: 1.4em;
+    }
+
+    .delta-prose li {
+      margin-bottom: 0.45em;
+    }
+
+    /* Pie */
+    .delta-footer {
+      margin-top: 24px;
+    }
+
+    .delta-footer-top {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .delta-footer-copy {
+      margin: 20px 0 0;
+      font-size: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .delta-header-top,
+      .delta-archive-grid,
+      .delta-footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="delta-container">
+    <header>
+      <div class="delta-header-top">
+        <div>
+          <a href="/">
+            <img src="/assets/brand/aff1312eda6b38799463f1db.png" alt="EL DELTA" style="width: 440px; max-width: 100%;" />
+          </a>
+          <p class="delta-brand-sub">COORDENADAS DEL PRESENTE</p>
+        </div>
+
+        <div>
+          <p class="delta-place">MEXICALI · MÉXICO</p>
+          <div class="delta-edition-date">
+            <time datetime="2026-12-06">6 de diciembre de 2026</time>
+          </div>
+        </div>
+
+        <div>
+          <form class="delta-search-form" action="/buscar/" method="get" role="search">
+            <label for="buscar-header" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Buscar en EL DELTA</label>
+            <input id="buscar-header" class="delta-search-input" type="search" name="q" placeholder="Buscar" />
+            <button class="delta-search-btn" type="submit" aria-label="Buscar">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M13 5c-3.3 0-6 2.7-6 6 0 1.4.5 2.7 1.3 3.7l-3.8 3.8 1.1 1.1 3.8-3.8c1 .8 2.3 1.3 3.7 1.3 3.3 0 6-2.7 6-6S16.3 5 13 5zm0 10.5c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <hr class="delta-rule-dark" />
+
+      <nav aria-label="Secciones principales">
+        <ul class="delta-nav">
+          <li><a href="/category/poder/">Poder</a></li>
+          <li><a href="/category/capital/">Capital</a></li>
+          <li><a href="/category/conocimiento/">Conocimiento</a></li>
+          <li><a href="/category/territorio/">Territorio</a></li>
+          <li><a href="/category/cultura/">Cultura</a></li>
+          <li><a href="/category/movimiento/">Movimiento</a></li>
+          <li><a href="/tag/civitas/">Cívitas</a></li>
+          <li><a href="/category/linea-mayor/">Línea Mayor</a></li>
+        </ul>
+      </nav>
+
+      <hr class="delta-rule-accent" />
+    </header>
+
+    <main id="contenido">
+      <article class="delta-reading">
+<p class="delta-kicker"><a href="/category/conocimiento/">Conocimiento</a></p>
+<h1 class="delta-title-xl">¿Cómo influye la tasa de aprendizaje en el tamaño y eficiencia de los circuitos neuronales en modelos de lenguaje?</h1>
+<div class="delta-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time><span>Redacción EL DELTA</span></div>
+<hr class="delta-rule-accent" />
+
+<div class="delta-prose"><p>Una investigación reciente difundida en <a href="https://arxiv.org/abs/2612.05505">arXiv</a> examina el impacto de las recetas de entrenamiento en la arquitectura interna de los sistemas de inteligencia artificial, enfocándose concretamente en cómo el aumento de la tasa de aprendizaje modifica el tamaño de los circuitos neuronales en 35 modelos de estilo Llama que oscilan entre los 90 millones y los 371 millones de parámetros</p>
+<p>Al evaluar tres reglas gramaticales mediante el <a href="https://arxiv.org/abs/2612.05505">recuento de las neuronas de perceptrón multicapa (MLP)</a> que resultan necesarias y suficientes para explicar la mitad del comportamiento del modelo, se observa que dicho recuento disminuye de forma inversamente proporcional a la tasa de aprendizaje, acelerándose este fenómeno en los modelos de mayor tamaño</p>
+<p>En los modelos configurados con <a href="https://arxiv.org/abs/2612.05505">153 millones de parámetros</a>, multiplicar por 16 la tasa de aprendizaje reduce el número de neuronas requeridas en una proporción de 25 a 1, pasando de un promedio de 154 neuronas por regla hasta tan solo 6, lo que evidencia que una mayor tasa no simplifica intrínsecamente la regla gramatical, sino que optimiza su codificación empleando un soporte neuronal mucho más reducido</p></div>
+<hr class="delta-rule-subtle" />
+</article>
+    </main>
+
+    <footer class="delta-footer">
+      <hr class="delta-rule-dark" />
+
+      <div class="delta-footer-top">
+        <div>
+          <a href="/">
+            <img src="/assets/brand/aff1312eda6b38799463f1db.png" alt="EL DELTA" style="width: 230px; max-width: 100%;" />
+          </a>
+          <p class="delta-brand-sub" style="letter-spacing: 0.12em; margin-top: 10px;">MEXICALI · BAJA CALIFORNIA · MÉXICO</p>
+        </div>
+
+        <div>
+          <form class="delta-search-form" action="/buscar/" method="get" role="search">
+            <label for="buscar-footer" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Buscar en EL DELTA</label>
+            <input id="buscar-footer" class="delta-search-input" type="search" name="q" placeholder="Buscar" />
+            <button class="delta-search-btn" type="submit">Buscar</button>
+          </form>
+        </div>
+      </div>
+
+      <nav aria-label="Secciones al pie" style="text-transform: uppercase; letter-spacing: 0.015em;">
+        <ul class="delta-nav">
+          <li><a href="/category/poder/">Poder</a></li>
+          <li><a href="/category/capital/">Capital</a></li>
+          <li><a href="/category/conocimiento/">Conocimiento</a></li>
+          <li><a href="/category/territorio/">Territorio</a></li>
+          <li><a href="/category/cultura/">Cultura</a></li>
+          <li><a href="/category/movimiento/">Movimiento</a></li>
+          <li><a href="/tag/civitas/">Cívitas</a></li>
+          <li><a href="/category/linea-mayor/">Línea Mayor</a></li>
+        </ul>
+      </nav>
+
+      <hr class="delta-rule-dark" />
+
+      <p class="delta-footer-copy">© 2026 EL DELTA</p>
+    </footer>
+  </div>
+</body>
+</html>
